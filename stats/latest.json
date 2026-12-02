@@ -1,26 +1,26 @@
 {
-  "timestamp": "2026-12-01T15:41:23.676460",
+  "timestamp": "2026-12-02T21:15:28.460087",
   "sources": {
     "blocklist.de": {
-      "ipv4": 24197,
-      "ipv6": 437,
+      "ipv4": 25935,
+      "ipv6": 410,
       "cidr_v4": 0,
       "cidr_v6": 0,
-      "total": 24634
+      "total": 26345
     },
     "OpenDBL_TOR_exit_nodes": {
-      "ipv4": 1265,
+      "ipv4": 1277,
       "ipv6": 0,
       "cidr_v4": 0,
       "cidr_v6": 0,
-      "total": 1265
+      "total": 1277
     },
     "OpenDBL_BruteforceBlocker": {
-      "ipv4": 585,
+      "ipv4": 624,
       "ipv6": 0,
       "cidr_v4": 0,
       "cidr_v6": 0,
-      "total": 585
+      "total": 624
     },
     "OpenDBL_Block_Dshield": {
       "ipv4": 0,
@@ -44,32 +44,32 @@
       "total": 0
     },
     "OpenDBL_IPSum_Level_3": {
-      "ipv4": 16656,
+      "ipv4": 16927,
       "ipv6": 0,
       "cidr_v4": 0,
       "cidr_v6": 0,
-      "total": 16656
+      "total": 16927
     },
     "greensnow": {
-      "ipv4": 2304,
+      "ipv4": 2132,
       "ipv6": 0,
       "cidr_v4": 0,
       "cidr_v6": 0,
-      "total": 2304
+      "total": 2132
     },
     "FireHOL": {
       "ipv4": 1,
       "ipv6": 0,
-      "cidr_v4": 4597,
+      "cidr_v4": 4630,
       "cidr_v6": 0,
-      "total": 4598
+      "total": 4631
     },
     "spamhaus": {
       "ipv4": 0,
       "ipv6": 0,
-      "cidr_v4": 1755,
+      "cidr_v4": 1757,
       "cidr_v6": 0,
-      "total": 1755
+      "total": 1757
     },
     "feodotracker": {
       "ipv4": 5,
@@ -81,22 +81,22 @@
     "emergingthreats": {
       "ipv4": 5,
       "ipv6": 0,
-      "cidr_v4": 1743,
+      "cidr_v4": 1744,
       "cidr_v6": 0,
-      "total": 1748
+      "total": 1749
     },
-    "Phishing_Army": 146966
+    "Phishing_Army": 146836
   },
   "total_ips": 0,
   "total_cidrs": 0,
-  "total_domains": 146966,
+  "total_domains": 146836,
   "errors": [
     "URLhaus: 410 Client Error: Gone for url: https://urlhaus.abuse.ch/downloads/text/",
-    "MalwareDomainList: HTTPSConnectionPool(host='www.malwaredomainlist.com', port=443): Max retries exceeded with url: /hostslist/hosts.txt (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.malwaredomainlist.com', port=443) at 0x718db4d28c50>, 'Connection to www.malwaredomainlist.com timed out. (connect timeout=30)'))"
+    "MalwareDomainList: HTTPSConnectionPool(host='www.malwaredomainlist.com', port=443): Max retries exceeded with url: /hostslist/hosts.txt (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.malwaredomainlist.com', port=443) at 0x763ff68c1750>, 'Connection to www.malwaredomainlist.com timed out. (connect timeout=30)'))"
   ],
-  "total_ipv4": 37036,
-  "total_ipv6": 437,
-  "total_cidr_v4": 4810,
+  "total_ipv4": 38908,
+  "total_ipv6": 410,
+  "total_cidr_v4": 4822,
   "total_cidr_v6": 0,
-  "combined_total": 189249
+  "combined_total": 190976
 }
