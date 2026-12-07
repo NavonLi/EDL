@@ -1,26 +1,26 @@
 {
-  "timestamp": "2026-12-06T07:04:59.207254",
+  "timestamp": "2026-12-07T07:42:32.156076",
   "sources": {
     "blocklist.de": {
-      "ipv4": 22379,
-      "ipv6": 348,
+      "ipv4": 23042,
+      "ipv6": 319,
       "cidr_v4": 0,
       "cidr_v6": 0,
-      "total": 22727
+      "total": 23361
     },
     "OpenDBL_TOR_exit_nodes": {
-      "ipv4": 1283,
+      "ipv4": 1281,
       "ipv6": 0,
       "cidr_v4": 0,
       "cidr_v6": 0,
-      "total": 1283
+      "total": 1281
     },
     "OpenDBL_BruteforceBlocker": {
-      "ipv4": 832,
+      "ipv4": 1278,
       "ipv6": 0,
       "cidr_v4": 0,
       "cidr_v6": 0,
-      "total": 832
+      "total": 1278
     },
     "OpenDBL_Block_Dshield": {
       "ipv4": 0,
@@ -44,18 +44,18 @@
       "total": 0
     },
     "OpenDBL_IPSum_Level_3": {
-      "ipv4": 17224,
+      "ipv4": 16668,
       "ipv6": 0,
       "cidr_v4": 0,
       "cidr_v6": 0,
-      "total": 17224
+      "total": 16668
     },
     "greensnow": {
-      "ipv4": 2230,
+      "ipv4": 2286,
       "ipv6": 0,
       "cidr_v4": 0,
       "cidr_v6": 0,
-      "total": 2230
+      "total": 2286
     },
     "FireHOL": {
       "ipv4": 1,
@@ -85,18 +85,18 @@
       "cidr_v6": 0,
       "total": 1781
     },
-    "Phishing_Army": 146646
+    "Phishing_Army": 146758
   },
   "total_ips": 0,
   "total_cidrs": 0,
-  "total_domains": 146646,
+  "total_domains": 146758,
   "errors": [
     "URLhaus: 410 Client Error: Gone for url: https://urlhaus.abuse.ch/downloads/text/",
-    "MalwareDomainList: HTTPSConnectionPool(host='www.malwaredomainlist.com', port=443): Max retries exceeded with url: /hostslist/hosts.txt (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.malwaredomainlist.com', port=443) at 0x73cc0a357ed0>, 'Connection to www.malwaredomainlist.com timed out. (connect timeout=30)'))"
+    "MalwareDomainList: HTTPSConnectionPool(host='www.malwaredomainlist.com', port=443): Max retries exceeded with url: /hostslist/hosts.txt (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.malwaredomainlist.com', port=443) at 0x7677acc078d0>, 'Connection to www.malwaredomainlist.com timed out. (connect timeout=30)'))"
   ],
-  "total_ipv4": 35508,
-  "total_ipv6": 348,
-  "total_cidr_v4": 4825,
+  "total_ipv4": 35436,
+  "total_ipv6": 319,
+  "total_cidr_v4": 4821,
   "total_cidr_v6": 0,
-  "combined_total": 187327
+  "combined_total": 187334
 }
