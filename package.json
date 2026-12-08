@@ -1,0 +1,14 @@
+{
+  "name": "edl-github-pages",
+  "version": "1.0.0",
+  "description": "Automated EDL generator for Palo Alto Networks via GitHub Actions and GitHub Pages",
+  "main": "build-edl.js",
+  "scripts": {
+    "build": "node build-edl.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.8.4",
+    "ip": "^2.0.1"
+  }
+}

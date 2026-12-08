@@ -1,0 +1,152 @@
+{
+  "sources": {
+    "_disabled_blocklist.de": "https://lists.blocklist.de/lists/all.txt",
+    "OpenDBL_TOR_exit_nodes": "https://opendbl.net/lists/tor-exit.list",
+    "OpenDBL_BruteforceBlocker": "https://opendbl.net/lists/bruteforce.list",
+    "OpenDBL_Block_Dshield": "https://opendbl.net/lists/dshield.list",
+    "OpenDBL_SSL_Abuse_IP_list": "https://opendbl.net/lists/sslblock.list",
+    "OpenDBL_Talos": "https://opendbl.net/lists/talos.list",
+    "OpenDBL_IPSum_Level_3": "https://opendbl.net/lists/ipsum.list",
+    "greensnow": "https://blocklist.greensnow.co/greensnow.txt",
+    "FireHOL": "https://raw.githubusercontent.com/firehol/blocklist-ipsets/master/firehol_level1.netset",
+    "spamhaus": "https://www.spamhaus.org/drop/drop.txt",
+    "feodotracker": "https://feodotracker.abuse.ch/downloads/ipblocklist.txt",
+    "emergingthreats": "https://rules.emergingthreats.net/fwrules/emerging-Block-IPs.txt"
+  },
+  "cloud_sources": {
+    "GCP_Official": {
+      "type": "gcp",
+      "enabled": true,
+      "url": "https://www.gstatic.com/ipranges/cloud.json",
+      "output": "gcp-ipv4.txt"
+    },
+    "Azure_Official": {
+      "type": "azure",
+      "enabled": false,
+      "json_ids": ["56519", "57063", "57064", "57062"],
+      "csv_ids": ["53602"],
+      "output": "azure-ipv4.txt"
+    },
+    "Akamai_Linode": {
+      "type": "akamai",
+      "enabled": true,
+      "url": "https://geoip.linode.com/",
+      "output": "akamai-ipv4.txt"
+    },
+    "IPRanges_Google": {
+      "type": "generic",
+      "enabled": true,
+      "url": "https://raw.githubusercontent.com/lord-alfred/ipranges/main/google/ipv4_merged.txt",
+      "output": "ipranges/google-ipv4.txt"
+    },
+    "IPRanges_Amazon": {
+      "type": "generic",
+      "enabled": true,
+      "url": "https://raw.githubusercontent.com/lord-alfred/ipranges/main/amazon/ipv4_merged.txt",
+      "output": "ipranges/amazon-ipv4.txt"
+    },
+    "IPRanges_Oracle": {
+      "type": "generic",
+      "enabled": true,
+      "url": "https://raw.githubusercontent.com/lord-alfred/ipranges/main/oracle/ipv4_merged.txt",
+      "output": "ipranges/oracle-ipv4.txt"
+    },
+    "IPRanges_DigitalOcean": {
+      "type": "generic",
+      "enabled": true,
+      "url": "https://raw.githubusercontent.com/lord-alfred/ipranges/main/digitalocean/ipv4_merged.txt",
+      "output": "ipranges/digitalocean-ipv4.txt"
+    },
+    "IPRanges_Linode": {
+      "type": "generic",
+      "enabled": true,
+      "url": "https://raw.githubusercontent.com/lord-alfred/ipranges/main/linode/ipv4_merged.txt",
+      "output": "ipranges/linode-ipv4.txt"
+    },
+    "IPRanges_Vultr": {
+      "type": "generic",
+      "enabled": false,
+      "url": "https://raw.githubusercontent.com/lord-alfred/ipranges/main/vultr/ipv4_merged.txt",
+      "output": "ipranges/vultr-ipv4.txt"
+    },
+    "IPRanges_Microsoft": {
+      "type": "generic",
+      "enabled": false,
+      "url": "https://raw.githubusercontent.com/lord-alfred/ipranges/main/microsoft/ipv4_merged.txt",
+      "output": "ipranges/microsoft-ipv4.txt"
+    },
+    "IPRanges_Cloudflare": {
+      "type": "generic",
+      "enabled": false,
+      "url": "https://raw.githubusercontent.com/lord-alfred/ipranges/main/cloudflare/ipv4_merged.txt",
+      "output": "ipranges/cloudflare-ipv4.txt"
+    },
+    "IPRanges_GitHub": {
+      "type": "generic",
+      "enabled": false,
+      "url": "https://raw.githubusercontent.com/lord-alfred/ipranges/main/github/ipv4_merged.txt",
+      "output": "ipranges/github-ipv4.txt"
+    },
+    "IPRanges_OpenAI": {
+      "type": "generic",
+      "enabled": false,
+      "url": "https://raw.githubusercontent.com/lord-alfred/ipranges/main/openai/ipv4_merged.txt",
+      "output": "ipranges/openai-ipv4.txt"
+    },
+    "Cloud_OVH": {
+      "type": "generic",
+      "enabled": false,
+      "url": "https://raw.githubusercontent.com/rezmoss/cloud-provider-ip-addresses/refs/heads/main/ovhcloud/ovhcloud_ips_merged_v4.txt",
+      "output": "ipranges/ovhcloud-ipv4.txt"
+    },
+    "Cloud_Alibaba": {
+      "type": "generic",
+      "enabled": false,
+      "url": "https://raw.githubusercontent.com/rezmoss/cloud-provider-ip-addresses/refs/heads/main/alibaba/alibaba_ips_merged_v4.txt",
+      "output": "ipranges/alibaba-ipv4.txt"
+    },
+    "Cloud_Baidu": {
+      "type": "generic",
+      "enabled": false,
+      "url": "https://raw.githubusercontent.com/rezmoss/cloud-provider-ip-addresses/refs/heads/main/baidu/baidu_ips_merged_v4.txt",
+      "output": "ipranges/baidu-ipv4.txt"
+    },
+    "Cloud_Huawei": {
+      "type": "generic",
+      "enabled": false,
+      "url": "https://raw.githubusercontent.com/rezmoss/cloud-provider-ip-addresses/refs/heads/main/huawei/huawei_ips_merged_v4.txt",
+      "output": "ipranges/huawei-ipv4.txt"
+    },
+    "Cloud_IBM": {
+      "type": "generic",
+      "enabled": false,
+      "url": "https://raw.githubusercontent.com/rezmoss/cloud-provider-ip-addresses/refs/heads/main/ibmcloud/ibmcloud_ips_merged_v4.txt",
+      "output": "ipranges/ibmcloud-ipv4.txt"
+    },
+    "Cloud_Tencent": {
+      "type": "generic",
+      "enabled": false,
+      "url": "https://raw.githubusercontent.com/rezmoss/cloud-provider-ip-addresses/refs/heads/main/tencent/tencent_ips_merged_v4.txt",
+      "output": "ipranges/tencent-ipv4.txt"
+    },
+    "Cloud_HostPapa_AS36352": {
+      "type": "generic",
+      "enabled": false,
+      "url": "https://raw.githubusercontent.com/ipverse/as-ip-blocks/master/as/36352/ipv4-aggregated.txt",
+      "output": "ipranges/hostpapa-ipv4.txt"
+    }
+  },
+  "exclude_ip_ranges": {
+    "gmail": [
+      "74.125.0.0/16",
+      "209.85.128.0/17"
+    ],
+    "outlook": [
+      "40.92.0.0/15",
+      "40.107.0.0/16",
+      "52.100.0.0/15",
+      "104.47.0.0/17"
+    ],
+    "custom": []
+  }
+}
