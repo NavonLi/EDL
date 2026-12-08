@@ -21,7 +21,7 @@
    - 新增 Repository secret，名稱填寫 `ABUSEIPDB_API_KEY`，值填入您的 API 金鑰。
    - 若未設定此 Secret，腳本會自動略過 AbuseIPDB，其餘來源仍正常運作。
 4. **手動觸發第一次建置**
-   - 前往 **Actions > Build and Deploy EDL > Run workflow**，執行完成後即可透過 `https://<帳號>.github.io/<repo>/` 查看所有清單。
+   - 前往 **Actions > Build and Deploy EDL > Run workflow**，執行完成後即可透過 https://navonli.github.io/EDL/ 查看所有清單。
 
 ## 如何快速新增 Cloud Service IP 封鎖清單
 
@@ -44,7 +44,8 @@
 
 ## Palo Alto EDL 常用網址
 
-- 雲端 IP 總封鎖檔：`https://<帳號>.github.io/<repo>/cloud-all.txt`
-- 個別雲端清單：`https://<帳號>.github.io/<repo>/gcp-ipv4.txt`、`ipranges/amazon-ipv4.txt` 等
-- 惡意情資聚合清單（已排除雲端 IP）：`https://<帳號>.github.io/<repo>/edl.txt`
-- 惡意情資原始清單（未聚合）：`https://<帳號>.github.io/<repo>/edl_raw.txt`
+- 清單總覽頁：https://navonli.github.io/EDL/
+- 雲端 / VPS IP 總封鎖檔：https://navonli.github.io/EDL/cloud-all.txt
+- 個別雲端 / VPS 清單：https://navonli.github.io/EDL/gcp-ipv4.txt、https://navonli.github.io/EDL/ipranges/amazon-ipv4.txt、https://navonli.github.io/EDL/ipranges/hetzner-ipv4.txt 等
+- 惡意情資聚合清單（已排除雲端與 VPS IP）：https://navonli.github.io/EDL/edl.txt
+- 惡意情資原始清單（未聚合）：https://navonli.github.io/EDL/edl_raw.txt
