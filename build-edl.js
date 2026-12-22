@@ -422,6 +422,18 @@ async function processCloudSources() {
         }
     }
 
+    // 納入 fetch_vps_asn_edl.py 產出的 RIPEstat VPS ASN 清單（public/vps/*.txt）
+    const vpsDir = path.join(PUBLIC_DIR, 'vps');
+    if (fs.existsSync(vpsDir)) {
+        const vpsFiles = fs.readdirSync(vpsDir)
+            .filter(f => f.endsWith('.txt') && f !== 'all-vps-ipv4_merged.txt')
+            .map(f => path.join(vpsDir, f));
+        if (vpsFiles.length > 0) {
+            generatedFiles.push(...vpsFiles);
+            log(`[ℹ] 已納入 ${vpsFiles.length} 個 RIPEstat VPS ASN 清單至第 1 層索引`);
+        }
+    }
+
     // 彙整所有啟用的 Cloud Service IP 為單一總封鎖檔 public/cloud-all.txt
     const allCloudEntries = [];
     for (const fp of generatedFiles) {

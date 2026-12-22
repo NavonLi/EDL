@@ -4,7 +4,8 @@
 
 ## 目錄結構
 
-- `build-edl.js`：核心建置腳本（負責下載、白名單排除、三層去重、`/24` 聚合與產出總表）
+- `fetch_vps_asn_edl.py`：RIPEstat BGP 多 ASN 抓取腳本（執行超網合併、白名單挖空與跨廠商去重，輸出至 `public/vps/`）
+- `build-edl.js`：核心建置腳本（負責雲端來源下載、整併 `public/vps/`、白名單排除、三層去重、`/24` 聚合與產出總表）
 - `sources.json`：所有雲端業者與外部威脅情資來源設定檔
 - `.github/workflows/build-edl.yml`：GitHub Actions 自動排程與 GitHub Pages 部署設定
 - `custom/`（選用）：若需手動封鎖特定 IP，可在此資料夾放置 `.txt` 檔，建置時會自動過濾並輸出為 `ip.txt`
@@ -45,7 +46,8 @@
 ## Palo Alto EDL 常用網址
 
 - 清單總覽頁：https://navonli.github.io/EDL/
-- 雲端 / VPS IP 總封鎖檔：https://navonli.github.io/EDL/cloud-all.txt
-- 個別雲端 / VPS 清單：https://navonli.github.io/EDL/gcp-ipv4.txt、https://navonli.github.io/EDL/ipranges/amazon-ipv4.txt、https://navonli.github.io/EDL/ipranges/hetzner-ipv4.txt 等
+- 雲端 / VPS IP 總封鎖檔（含 RIPEstat VPS 清單）：https://navonli.github.io/EDL/cloud-all.txt
+- RIPEstat VPS 總封鎖檔（僅含多 ASN VPS）：https://navonli.github.io/EDL/vps/all-vps-ipv4_merged.txt
+- 個別雲端 / VPS 清單：https://navonli.github.io/EDL/gcp-ipv4.txt、https://navonli.github.io/EDL/ipranges/amazon-ipv4.txt、https://navonli.github.io/EDL/vps/hetzner-ipv4_merged.txt 等
 - 惡意情資聚合清單（已排除雲端與 VPS IP）：https://navonli.github.io/EDL/edl.txt
 - 惡意情資原始清單（未聚合）：https://navonli.github.io/EDL/edl_raw.txt

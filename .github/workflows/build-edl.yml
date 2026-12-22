@@ -29,6 +29,14 @@ jobs:
       - name: 簽出程式碼
         uses: actions/checkout@v4
 
+      - name: 設定 Python 環境
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 抓取 RIPEstat VPS ASN 清單
+        run: python fetch_vps_asn_edl.py
+
       - name: 設定 Node.js 環境
         uses: actions/setup-node@v4
         with:

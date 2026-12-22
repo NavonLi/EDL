@@ -137,19 +137,19 @@
     },
     "VPS_Hetzner_AS24940": {
       "type": "generic",
-      "enabled": true,
+      "enabled": false,
       "url": "https://raw.githubusercontent.com/ipverse/as-ip-blocks/master/as/24940/ipv4-aggregated.txt",
       "output": "ipranges/hetzner-ipv4.txt"
     },
     "VPS_Contabo_AS51167": {
       "type": "generic",
-      "enabled": true,
+      "enabled": false,
       "url": "https://raw.githubusercontent.com/ipverse/as-ip-blocks/master/as/51167/ipv4-aggregated.txt",
       "output": "ipranges/contabo-ipv4.txt"
     },
     "VPS_Scaleway_AS12876": {
       "type": "generic",
-      "enabled": true,
+      "enabled": false,
       "url": "https://raw.githubusercontent.com/ipverse/as-ip-blocks/master/as/12876/ipv4-aggregated.txt",
       "output": "ipranges/scaleway-ipv4.txt"
     },
@@ -161,31 +161,31 @@
     },
     "VPS_IONOS_AS8560": {
       "type": "generic",
-      "enabled": true,
+      "enabled": false,
       "url": "https://raw.githubusercontent.com/ipverse/as-ip-blocks/master/as/8560/ipv4-aggregated.txt",
       "output": "ipranges/ionos-ipv4.txt"
     },
     "VPS_Leaseweb_AS60781": {
       "type": "generic",
-      "enabled": true,
+      "enabled": false,
       "url": "https://raw.githubusercontent.com/ipverse/as-ip-blocks/master/as/60781/ipv4-aggregated.txt",
       "output": "ipranges/leaseweb-ipv4.txt"
     },
     "VPS_M247_AS9009": {
       "type": "generic",
-      "enabled": true,
+      "enabled": false,
       "url": "https://raw.githubusercontent.com/ipverse/as-ip-blocks/master/as/9009/ipv4-aggregated.txt",
       "output": "ipranges/m247-ipv4.txt"
     },
     "VPS_Datacamp_AS60068": {
       "type": "generic",
-      "enabled": true,
+      "enabled": false,
       "url": "https://raw.githubusercontent.com/ipverse/as-ip-blocks/master/as/60068/ipv4-aggregated.txt",
       "output": "ipranges/datacamp-ipv4.txt"
     },
     "VPS_Hostinger_AS47583": {
       "type": "generic",
-      "enabled": true,
+      "enabled": false,
       "url": "https://raw.githubusercontent.com/ipverse/as-ip-blocks/master/as/47583/ipv4-aggregated.txt",
       "output": "ipranges/hostinger-ipv4.txt"
     },
