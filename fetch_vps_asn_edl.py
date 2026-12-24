@@ -13,6 +13,7 @@ import json
 import os
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -23,6 +24,8 @@ DEFAULT_OUTPUT_DIR = Path(__file__).resolve().parent / "public" / "vps"
 OUTPUT_DIR = Path(os.environ.get("EDL_OUTPUT_DIR", str(DEFAULT_OUTPUT_DIR)))
 RIPE_API_TEMPLATE = "https://stat.ripe.net/data/announced-prefixes/data.json?resource={asn}"
 REQUEST_TIMEOUT = 30
+MAX_RETRIES = 4
+RETRY_DELAY_SEC = 5
 
 # 定義各 VPS 提供商對應的 ASN 清單、輸出檔名與最小網段數安全防呆閾值
 # 注意：清單順序即為去重優先權（排在越前面的廠商，若與後面廠商或 othercloud 重疊，會優先保留在前面的檔案中）
@@ -113,7 +116,7 @@ OTHERCLOUD_PATH = OUTPUT_DIR / "othercloud.txt"
 
 
 def fetch_asn_ipv4(asn: str, timeout: int) -> list[ipaddress.IPv4Network]:
-    """向 RIPEstat API 查詢單一 ASN 目前宣告的所有公網 IPv4 前綴"""
+    """向 RIPEstat API 查詢單一 ASN 目前宣告的所有公網 IPv4 前綴（含重試機制）"""
     url = RIPE_API_TEMPLATE.format(asn=asn)
     req = urllib.request.Request(
         url,
@@ -122,13 +125,27 @@ def fetch_asn_ipv4(asn: str, timeout: int) -> list[ipaddress.IPv4Network]:
             "Accept": "application/json",
         },
     )
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            if resp.status != 200:
-                raise RuntimeError(f"{asn} HTTP 狀態碼異常: {resp.status}")
-            payload = json.loads(resp.read().decode("utf-8"))
-    except (urllib.error.URLError, json.JSONDecodeError, TimeoutError) as exc:
-        raise RuntimeError(f"無法從 RIPEstat 取得 {asn} 資料: {exc}") from exc
+    payload = None
+    last_exc: Exception | None = None
+    for attempt in range(1, MAX_RETRIES + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                if resp.status != 200:
+                    raise RuntimeError(f"{asn} HTTP 狀態碼異常: {resp.status}")
+                payload = json.loads(resp.read().decode("utf-8"))
+            break
+        except (urllib.error.URLError, json.JSONDecodeError, TimeoutError, RuntimeError) as exc:
+            last_exc = exc
+            if attempt < MAX_RETRIES:
+                wait_sec = RETRY_DELAY_SEC * attempt
+                print(
+                    f"[WARN] {asn} 第 {attempt}/{MAX_RETRIES} 次查詢失敗 ({exc})，{wait_sec} 秒後重試...",
+                    file=sys.stderr,
+                )
+                time.sleep(wait_sec)
+
+    if payload is None:
+        raise RuntimeError(f"無法從 RIPEstat 取得 {asn} 資料（已重試 {MAX_RETRIES} 次）: {last_exc}") from last_exc
 
     prefixes_data = payload.get("data", {}).get("prefixes", [])
     ipv4_networks: list[ipaddress.IPv4Network] = []
@@ -234,6 +251,7 @@ def main() -> int:
             raw_nets: list[ipaddress.IPv4Network] = []
             for asn in asns:
                 raw_nets.extend(fetch_asn_ipv4(asn, REQUEST_TIMEOUT))
+                time.sleep(0.5)
 
             raw_count = len(raw_nets)
             # 1. 同廠商多組 ASN 合併去重
