@@ -114,6 +114,12 @@ PROVIDERS = [
         "output_file": "hostgnome-ipv4_merged.txt",
         "min_prefixes": 1,
     },
+    {
+        "name": "GSL_Networks",
+        "asns": ["AS137409"],
+        "output_file": "gsl-networks-ipv4_merged.txt",
+        "min_prefixes": 1,
+    },
 ]
 
 # 全域白名單例外：若有合法第三方服務（如監控探針、合作夥伴 API）託管於上述機房，填寫於此
