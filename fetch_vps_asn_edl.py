@@ -138,6 +138,12 @@ PROVIDERS = [
         "output_file": "heart-internet-ipv4_merged.txt",
         "min_prefixes": 1,
     },
+    {
+        "name": "Clouvider",
+        "asns": ["AS62240", "AS24669", "AS34202", "AS35545"],
+        "output_file": "clouvider-ipv4_merged.txt",
+        "min_prefixes": 1,
+    },
 ]
 
 # 全域白名單例外：若有合法第三方服務（如監控探針、合作夥伴 API）託管於上述機房，填寫於此
